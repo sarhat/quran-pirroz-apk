@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قورئانی پیرۆز</string>
+    <string name="adhan_channel_name">ئاگادارکەرەوەی کاتی بانگ</string>
+    <string name="adhan_channel_desc">پیشاندانی ئاگادارکەرەوەی بانگ لە سەرەوەی شاشە</string>
+</resources>

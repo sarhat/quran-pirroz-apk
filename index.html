@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>قورئانی پیرۆز • نەوەی نوێ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #090c0b;
+      --bg-elevated: rgba(18, 24, 21, 0.86);
+      --bg-glass: rgba(24, 32, 28, 0.72);
+      --bg-glass-strong: rgba(29, 39, 34, 0.92);
+      --border-glass: rgba(229, 184, 91, 0.18);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --gold: #e5b85b;
+      --gold-bright: #f7d488;
+      --gold-soft: rgba(229, 184, 91, 0.15);
+      --emerald: #27a86b;
+      --emerald-soft: rgba(39, 168, 107, 0.16);
+      --text-main: #f4f7f5;
+      --text-muted: #9aa8a0;
+      --text-dim: #6e7c74;
+      --danger: #ef5350;
+      --quran-font: 'Amiri', 'Noto Naskh Arabic', serif;
+      --ui-font: 'Noto Naskh Arabic', 'Plus Jakarta Sans', sans-serif;
+      --quran-size: 28px;
+      --shadow-glow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(229, 184, 91, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    body.eye-comfort {
+      --bg-base: #120f0a;
+      --bg-elevated: rgba(28, 23, 16, 0.9);
+      --bg-glass: rgba(34, 28, 20, 0.78);
+      --bg-glass-strong: rgba(42, 35, 25, 0.94);
+      --text-main: #f5ebd6;
+      --text-muted: #bba98a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(229, 184, 91, 0.12), transparent 42%),
+                  radial-gradient(circle at 10% 18%, rgba(39, 168, 107, 0.11), transparent 45%),
+                  var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--ui-font);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Android Top Heads-Up Notification Banner */
+    #topAdhanBanner {
+      position: fixed;
+      top: -180px;
+      left: 12px;
+      right: 12px;
+      z-index: 9999;
+      background: linear-gradient(135deg, rgba(24, 31, 27, 0.98), rgba(14, 19, 16, 0.98));
+      border: 1px solid rgba(229, 184, 91, 0.48);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75), 0 0 28px rgba(229, 184, 91, 0.22);
+      transition: top 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      backdrop-filter: blur(18px);
+    }
+
+    #topAdhanBanner.show {
+      top: 12px;
+    }
+
+    .banner-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .banner-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #b9872b);
+      color: #111412;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .banner-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .banner-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .banner-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    .banner-close {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: var(--text-main);
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* App Container */
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding-bottom: 156px;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 16px 12px;
+      background: rgba(9, 12, 11, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--gold-bright), var(--gold), #a97822);
+      color: #0d100e;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(229, 184, 91, 0.28);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      font-family: var(--ui-font);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      padding: 14px 16px 24px;
+      animation: fadeSlideIn 0.24s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(31, 43, 37, 0.92), rgba(14, 19, 16, 0.95));
+      border: 1px solid rgba(229, 184, 91, 0.32);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -40px auto auto -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(229, 184, 91, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pill-gold {
+      background: var(--gold-soft);
+      border: 1px solid rgba(229, 184, 91, 0.35);
+      color: var(--gold-bright);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(39, 168, 107, 0.35);
+      color: #6ee7b0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .next-prayer-big {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.3px;
+    }
+
+    .countdown-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .prayer-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .prayer-mini-box {
+      background: rgba(9, 12, 11, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .prayer-mini-box.next {
+      border-color: var(--gold);
+      background: rgba(229, 184, 91, 0.14);
+    }
+
+    .prayer-mini-name {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .prayer-mini-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 3px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 2px 10px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-heading span {
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    /* 12-Module Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .module-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .module-card:hover {
+      border-color: rgba(229, 184, 91, 0.35);
+      background: var(--bg-glass-strong);
+    }
+
+    .module-card:active {
+      transform: scale(0.97);
+    }
+
+    .module-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border: 1px solid rgba(229, 184, 91, 0.25);
+    }
+
+    .module-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .module-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .module-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(39, 168, 107, 0.22);
+      color: #7bf0b8;
+      border: 1px solid rgba(39, 168, 107, 0.35);
+      font-weight: 600;
+    }
+
+    /* Form Controls */
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background: rgba(9, 12, 11, 0.72);
+      border: 1px solid var(--border-glass);
+      border-radius: 13px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      font-family: var(--ui-font);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #101311;
+      border: none;
+      border-radius: 13px;
+      padding: 11px 16px;
+      font-family: var(--ui-font);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-family: var(--ui-font);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-soft.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* Surah & Ayah List */
+    .surah-item {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .surah-item:hover {
+      border-color: rgba(229, 184, 91, 0.35);
+    }
+
+    .surah-num-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(229, 184, 91, 0.3);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .ayah-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .ayah-card.playing {
+      border-color: var(--gold);
+      box-shadow: 0 0 24px rgba(229, 184, 91, 0.16);
+    }
+
+    .ayah-arabic {
+      font-family: var(--quran-font);
+      font-size: var(--quran-size);
+      line-height: 2.05;
+      color: var(--text-main);
+      text-align: right;
+      margin: 10px 0 12px;
+    }
+
+    .word-chip {
+      display: inline-block;
+      padding: 0 3px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .word-chip:hover {
+      background: rgba(229, 184, 91, 0.22);
+      color: var(--gold-bright);
+    }
+
+    .ayah-tafsir {
+      background: rgba(9, 12, 11, 0.55);
+      border-right: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #d6dfd9;
+      margin-bottom: 12px;
+    }
+
+    .ayah-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: var(--ui-font);
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-btn.active {
+      color: var(--gold-bright);
+      border-color: rgba(229, 184, 91, 0.45);
+      background: var(--gold-soft);
+    }
+
+    /* Compass */
+    .compass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .compass-dial {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24, 32, 28, 0.95) 56%, rgba(12, 16, 14, 0.98) 100%);
+      border: 2px solid rgba(229, 184, 91, 0.35);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.7), 0 0 32px rgba(229, 184, 91, 0.14);
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease-out;
+    }
+
+    .qibla-pointer {
+      position: absolute;
+      width: 6px;
+      height: 92px;
+      top: 18px;
+      left: 50%;
+      transform-origin: bottom center;
+      margin-left: -3px;
+      border-radius: 999px;
+      background: linear-gradient(to top, var(--emerald), var(--gold-bright));
+    }
+
+    .qibla-kaaba-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #111412;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Tasbih Circle */
+    .tasbih-btn {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      margin: 14px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, rgba(247, 212, 136, 0.25), rgba(229, 184, 91, 0.08) 65%, rgba(16, 21, 18, 0.95));
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 28px rgba(229, 184, 91, 0.2);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .tasbih-btn:active {
+      transform: scale(0.94);
+    }
+
+    .tasbih-count {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Mini Audio Bar */
+    #miniAudioBar {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 516px;
+      background: rgba(18, 25, 22, 0.95);
+      border: 1px solid rgba(229, 184, 91, 0.42);
+      border-radius: 18px;
+      padding: 10px 14px;
+      z-index: 50;
+      display: none;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    #miniAudioBar.visible {
+      display: block;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      height: 66px;
+      background: rgba(11, 15, 13, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-glass);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 60;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--ui-font);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #121815;
+      border: 1px solid rgba(229, 184, 91, 0.35);
+      border-radius: 24px 24px 0 0;
+      padding: 18px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    canvas#videoStudioCanvas {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 18px;
+      background: #090d0b;
+      border: 1px solid var(--border-glass);
+      display: block;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Android Heads-Up Notification Banner -->
+  <div id="topAdhanBanner" role="alert">
+    <div class="banner-row">
+      <div class="banner-badge">🕌</div>
+      <div class="banner-content">
+        <div class="banner-title" id="bannerTitle">کاتی بانگ • سەیدسادق</div>
+        <div class="banner-sub" id="bannerSub">حەیە عەلەسەڵات • ئاگادارکەرەوەی سەرەوەی شاشە</div>
+      </div>
+      <button class="banner-close" id="btnCloseBanner" aria-label="داخستن">✕</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">قورئانی پیرۆز</div>
+          <div class="brand-sub" id="headerCitySub">سەیدسادق • کوردستان</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnEyeComfort" title="دۆخی ئارامیی چاو">👁️</button>
+        <button class="icon-btn" id="btnTestTopNotif" title="تاقیکردنەوەی ئاگادارکەرەوەی سەرەوە">🔔 بانگ</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="pill-gold" id="heroCityPill">📍 سەیدسادق</span>
+          <span class="pill-emerald" id="heroHijriPill">کۆچی ١٤٤٨</span>
+        </div>
+        <div class="row-between">
+          <div>
+            <div class="next-prayer-big" id="nextPrayerName">بانگی داهاتوو</div>
+            <div class="countdown-text" id="nextPrayerCountdown">ماوە بۆ بانگ: --:--:--</div>
+          </div>
+          <button class="btn-soft" data-go="prayer">کاتەکان و قیبلە</button>
+        </div>
+        <div class="prayer-mini-grid" id="homePrayerGrid"></div>
+      </div>
+
+      <!-- Resume Reading Card -->
+      <div class="glass-card" id="resumeReadingCard" style="cursor:pointer;">
+        <div class="row-between">
+          <div>
+            <div style="font-size:12px;color:var(--gold);font-weight:700;">بەردەوامبوون لە خوێندنەوە</div>
+            <div style="font-size:15px;font-weight:700;margin-top:2px;" id="resumeSurahLabel">سورەتی الفاتحة • ئایەتی ١</div>
+          </div>
+          <span class="pill-gold">درێژە پێبدە ←</span>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>بەشە سەرەکییەکانی بەرنامە</h2>
+        <span>١٢ بەشی تەواو</span>
+      </div>
+
+      <div class="modules-grid" id="modulesGrid">
+        <div class="module-card" data-go="quran">
+          <div class="module-icon-wrap">📖</div>
+          <div class="module-title">قورئانی پیرۆز و تەفسیر</div>
+          <div class="module-desc">١١٤ سورەت بە تەفسیری کوردی، قورئانخوێن و دۆزینەوەی وشە</div>
+        </div>
+
+        <div class="module-card" data-go="video">
+          <span class="module-badge">نوێ</span>
+          <div class="module-icon-wrap">🎬</div>
+          <div class="module-title">ستۆدیۆی ڤیدیۆی ئایەت</div>
+          <div class="module-desc">هەر ئایەتێک بکە بە ڤیدیۆی جوڵاو و کارت بە ئیفێکتی جوان</div>
+        </div>
+
+        <div class="module-card" data-go="dictionary">
+          <div class="module-icon-wrap">📚</div>
+          <div class="module-title">فەرهەنگی وشەکان</div>
+          <div class="module-desc">واتا و ڕەگی وشە قورئانییەکان بە شێوەیەکی ڕوون</div>
+        </div>
+
+        <div class="module-card" data-go="prayer">
+          <div class="module-icon-wrap">🕌</div>
+          <div class="module-title">کاتەکانی بانگ و قیبلە</div>
+          <div class="module-desc">گونجاندنی ناوچە (سەیدسادق، GPS)، قیبلە نما و نۆتیفیکەیشنی سەرەوە</div>
+        </div>
+
+        <div class="module-card" data-go="adhkar">
+          <div class="module-icon-wrap">📿</div>
+          <div class="module-title">زیکر و تەزبیحی زیرەک</div>
+          <div class="module-desc">بەیانیان و ئێواران، دوای نوێژ و ژمێرەری تەزبیح</div>
+        </div>
+
+        <div class="module-card" data-go="names">
+          <div class="module-icon-wrap">✨</div>
+          <div class="module-title">٩٩ ناوە پیرۆزەکەی خوا</div>
+          <div class="module-desc">ناوە پیرۆزەکان لەگەڵ واتا و ڕوونکردنەوەی کوردی</div>
+        </div>
+
+        <div class="module-card" data-go="bookmarks">
+          <div class="module-icon-wrap">🔖</div>
+          <div class="module-title">دڵخواز و تێبینی کەسی</div>
+          <div class="module-desc">ئایەتە پاشەکەوتکراوەکان و تێبینییەکانی ڕامان</div>
+        </div>
+
+        <div class="module-card" data-go="calendar">
+          <div class="module-icon-wrap">📅</div>
+          <div class="module-title">ڕۆژژمێری کۆچی و سوننەت</div>
+          <div class="module-desc">بەرواری کۆچی، بۆنە ئیسلامییەکان و چێکلیستی سوننەت</div>
+        </div>
+
+        <div class="module-card" data-go="khatmah">
+          <div class="module-icon-wrap">🎯</div>
+          <div class="module-title">ختمەی قورئان</div>
+          <div class="module-desc">بەدواداچوونی خوێندنەوەی سورەتەکان و ئامانجی ڕۆژانە</div>
+        </div>
+
+        <div class="module-card" data-go="wudu">
+          <div class="module-icon-wrap">💧</div>
+          <div class="module-title">دەستنوێژ و نوێژکردن</div>
+          <div class="module-desc">هەنگاو بە هەنگاو بە کوردی بە شێوازێکی ڕێکخراو</div>
+        </div>
+
+        <div class="module-card" data-go="quiz">
+          <div class="module-icon-wrap">🧠</div>
+          <div class="module-title">پرسیار و زانیاری قورئانی</div>
+          <div class="module-desc">تاقیکردنەوەی زانیارییە ئیسلامییەکان و کۆکردنەوەی خاڵ</div>
+        </div>
+
+        <div class="module-card" data-go="reciters">
+          <div class="module-icon-wrap">🎙️</div>
+          <div class="module-title">قورئانخوێن و دەنگ</div>
+          <div class="module-desc">هەڵبژاردنی قورئانخوێن، خێرایی دەنگ، دووبارەکردنەوە و تایمەر</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QURAN & TAFSIR -->
+    <section id="screen-quran" class="screen">
+      <div class="glass-card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 style="margin:0;font-size:16px;">قورئانی پیرۆز و تەفسیری کوردی</h2>
+          <button class="btn-soft" id="btnBackToSurahs" style="display:none;">← هەموو سورەتەکان</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <select id="reciterSelect" class="select-control">
+            <option value="ar.alafasy">میشاری ڕاشد العفاسي</option>
+            <option value="ar.abdulbasitmurattal">عبدالباسط عبدالصمد</option>
+            <option value="ar.mahermuaiqly">ماهر المعیقلي</option>
+            <option value="ar.saoodshuraym">سعود الشریم</option>
+            <option value="ar.minshawi">محمد صدیق المنشاوي</option>
+            <option value="ar.husary">محمود خلیل الحصري</option>
+          </select>
+          <select id="fontStyleSelect" class="select-control">
+            <option value="'Amiri', serif">خەتی ئەمیری (عوسمانی)</option>
+            <option value="'Noto Naskh Arabic', serif">خەتی نەسخ (ڕوون)</option>
+          </select>
+        </div>
+
+        <div class="row-between" style="gap:8px;">
+          <input type="text" id="surahSearchInput" class="input-control" placeholder="گەڕان بەدوای ناو یان ژمارەی سورەت..." />
+          <button class="btn-soft" id="btnFontMinus">A-</button>
+          <button class="btn-soft" id="btnFontPlus">A+</button>
+        </div>
+      </div>
+
+      <div id="surahListContainer"></div>
+      <div id="ayahReaderContainer" style="display:none;"></div>
+    </section>
+
+    <!-- SCREEN 3: VIDEO & CARD STUDIO -->
+    <section id="screen-video" class="screen">
+      <div class="glass-card">
+        <h2 style="margin:0 0 6px;font-size:16px;">ستۆدیۆی ڤیدیۆ و کارتی قورئانی</h2>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+          سورەت و ئایەت هەڵبژێرە، ئیفێکت و باکگراوند دیاری بکە، و بە شێوەی کارت (PNG) یان ڤیدیۆی جوڵاو (WebM) دابەزێنە.
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">سورەت</label>
+            <select id="vidSurahSelect" class="select-control"></select>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">ئایەت</label>
+            <select id="vidAyahSelect" class="select-control"></select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">شێواز و باکگراوند</label>
+            <select id="vidThemeSelect" class="select-control">
+              <option value="gold_night">شەوی زێڕین و مزگەوت</option>
+              <option value="emerald_calm">سەوزایی ئارام و نوور</option>
+              <option value="amber_warm">کەهرەبایی گەرم و کلاسیک</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">ئیفێکتی جوڵاو</label>
+            <select id="vidEffectSelect" class="select-control">
+              <option value="stars">تروسکەی ئەستێرە و نوور</option>
+              <option value="waves">شەپۆلی ڕووناکی نەرم</option>
+              <option value="static">جێگیر و ڕێک</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">قەبارەی شاشە</label>
+            <select id="vidRatioSelect" class="select-control">
+              <option value="9:16">9:16 (ڕیڵز / ستۆری)</option>
+              <option value="1:1">1:1 (پۆستی چوارگۆشە)</option>
+              <option value="16:9">16:9 (یوتیووب / شاشەی پان)</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-main);padding-bottom:8px;">
+              <input type="checkbox" id="vidShowTafsir" checked />
+              تەفسیری کوردی پیشان بدە
+            </label>
+          </div>
+        </div>
+
+        <canvas id="videoStudioCanvas" width="720" height="1280"></canvas>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <button class="btn-gold" id="btnExportPng">🖼️ داگرتنی کارت (PNG)</button>
+          <button class="btn-soft" id="btnRecordVideo">🎥 تۆمارکردنی ڤیدیۆ (٥ چرکە)</button>
+        </div>
+        <div id="videoExportStatus" style="font-size:12px;color:var(--gold);margin-top:8px;text-align:center;"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: PRAYER TIMES & QIBLA -->
+    <section id="screen-prayer" class="screen">
+      <div class="glass-card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 style="margin:0;font-size:16px;">کاتەکانی بانگ و گونجاندنی ناوچە</h2>
+          <button class="btn-gold" id="btnDetectGps" style="padding:8px 12px;font-size:12px;">📡 GPS ناوچە</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">شار / ناوچە</label>
+            <select id="citySelect" class="select-control">
+              <option value="said_sadiq">سەیدسادق (بنەڕەت)</option>
+              <option value="sulaymaniyah">سلێمانی</option>
+              <option value="erbil">هەولێر</option>
+              <option value="duhok">دهۆک</option>
+              <option value="kirkuk">کەرکووک</option>
+              <option value="halabja">هەڵەبجە</option>
+              <option value="baghdad">بەغدا</option>
+              <option value="custom">ناوچەی دەستکاری (Custom)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">شێوازی حیسابکردن</label>
+            <select id="calcMethodSelect" class="select-control">
+              <option value="3">رابطة العالم الإسلامي (MWL)</option>
+              <option value="4">أم القرى (مەککە)</option>
+              <option value="5">الهيئة المصرية العامة للمساحة</option>
+              <option value="2">ISNA</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="customCoordsBox" class="grid-2" style="display:none;margin-bottom:10px;">
+          <input type="number" step="0.0001" id="customLat" class="input-control" placeholder="Latitude (مەسەلەن 35.3575)" />
+          <input type="number" step="0.0001" id="customLng" class="input-control" placeholder="Longitude (مەسەلەن 45.8578)" />
+        </div>
+
+        <div class="row-between" style="margin-bottom:12px;">
+          <span style="font-size:12.5px;color:var(--text-muted);">دەستکاری خولەک (Offset):</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn-soft" id="btnOffsetMinus">-1 خولەک</button>
+            <span id="offsetValueLabel" style="font-weight:700;color:var(--gold-bright);min-width:52px;text-align:center;">0 خ</span>
+            <button class="btn-soft" id="btnOffsetPlus">+1 خولەک</button>
+          </div>
+        </div>
+
+        <div id="prayerTimesList"></div>
+
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);" class="row-between">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">ئاگادارکەرەوەی بانگ لە سەرەوە</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">تەنها بە Notification لە سەرەوەی شاشە دەردەکەوێت</div>
+          </div>
+          <button class="btn-soft active" id="btnToggleTopAdhan">چالاکە</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="row-between">
+          <h2 style="margin:0;font-size:16px;">قیبلە نما (ئاراستەی کەعبە)</h2>
+          <span class="pill-gold" id="qiblaAngleLabel">قیبلە: 196°</span>
+        </div>
+        <div class="compass-wrap">
+          <div class="compass-dial" id="compassDial">
+            <div class="qibla-pointer" id="qiblaPointer">
+              <div class="qibla-kaaba-badge">🕋 کەعبە</div>
+            </div>
+            <div style="text-align:center;z-index:2;">
+              <div style="font-size:11px;color:var(--text-muted);">کوردستان • سەیدسادق</div>
+              <div style="font-size:20px;font-weight:700;color:var(--gold-bright);" id="compassHeadingText">0°</div>
+            </div>
+          </div>
+          <button class="btn-soft" id="btnEnableCompass" style="margin-top:14px;">🧭 چالاککردنی سێنسەری مۆبایل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: DICTIONARY -->
+    <section id="screen-dictionary" class="screen">
+      <div class="glass-card">
+        <h2 style="margin:0 0 6px;font-size:16px;">فەرهەنگی وشە قورئانییەکان</h2>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+          گەڕان بکە بەدوای وشەی قورئانی یان واتای کوردی، یان لە ناو قورئاندا دەست بنێ بە هەر وشەیەکدا.
+        </div>
+        <input type="text" id="dictSearchInput" class="input-control" placeholder="گەڕان لە فەرهەنگی وشەکان..." />
+      </div>
+      <div id="dictionaryList"></div>
+    </section>
+
+    <!-- SCREEN 6: ADHKAR & TASBIH -->
+    <section id="screen-adhkar" class="screen">
+      <div class="glass-card" style="text-align:center;">
+        <div class="row-between" style="margin-bottom:8px;">
+          <span class="pill-gold">تەزبیحی زیرەک</span>
+          <select id="tasbihPhraseSelect" class="select-control" style="max-width:210px;">
+            <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ (٣٣)</option>
+            <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ (٣٣)</option>
+            <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ (٣٣)</option>
+            <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</option>
+          </select>
+        </div>
+
+        <button class="tasbih-btn" id="btnTasbihTap">
+          <div class="tasbih-count" id="tasbihCountDisplay">0</div>
+          <div style="font-size:11.5px;color:var(--text-muted);" id="tasbihTargetLabel">خولی ئێستا: 0 / 33</div>
+        </button>
+
+        <div class="grid-2">
+          <button class="btn-soft" id="btnTasbihReset">🔄 سفرکردنەوە</button>
+          <button class="btn-soft" id="btnTasbihVibrate">📳 لەرزین: چالاک</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 style="margin:0;font-size:16px;">زیکرە ڕۆژانەکان</h2>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn active" data-adhkar-cat="morning">بەیانیان</button>
+            <button class="chip-btn" data-adhkar-cat="evening">ئێواران</button>
+            <button class="chip-btn" data-adhkar-cat="prayer">دوای نوێژ</button>
+          </div>
+        </div>
+        <div id="adhkarList"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: 99 NAMES OF ALLAH -->
+    <section id="screen-names" class="screen">
+      <div class="glass-card">
+        <h2 style="margin:0 0 6px;font-size:16px;">ناوە پیرۆزەکانی خوای گەورە (الأسماء الحسنى)</h2>
+        <input type="text" id="namesSearchInput" class="input-control" placeholder="گەڕان بەدوای ناو یان واتاکەی..." />
+      </div>
+      <div id="namesList"></div>
+    </section>
+
+    <!-- SCREEN 8: BOOKMARKS & NOTES -->
+    <section id="screen-bookmarks" class="screen">
+      <div class="glass-card">
+        <h2 style="margin:0 0 6px;font-size:16px;">ئایەتە دڵخوازەکان و تێبینییەکان</h2>
+        <div style="font-size:12px;color:var(--text-muted);">هەر ئایەتێک لە قورئان پاشەکەوت بکەیت یان تێبینی لەسەر بنووسیت لێرە دەردەکەوێت.</div>
+      </div>
+      <div id="bookmarksList"></div>
+    </section>
+
+    <!-- SCREEN 9: HIJRI CALENDAR & SUNNAH -->
+    <section id="screen-calendar" class="screen">
+      <div class="glass-card">
+        <h2 style="margin:0 0 6px;font-size:16px;">ڕۆژژمێری کۆچی و بۆنە ئیسلامییەکان</h2>
+        <div style="font-size:14px;color:var(--gold-bright);font-weight:700;margin-bottom:8px;" id="hijriFullDateText">...</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.7;">
+          • ڕەمەزانی پیرۆز: مانگی ٩ـی کۆچی<br/>
+          • جەژنی ڕەمەزان: ١ـی شەوال<br/>
+          • جەژنی قوربان: ١٠ـی ذو الحجة<br/>
+          • ڕۆژی عەڕەفە: ٩ـی ذو الحجة
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="margin:0 0 10px;font-size:15px;">چێکلیستی سوننەت و زیکرەکان</h3>
+        <div id="sunnahChecklist"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: KHATMAH -->
+    <section id="screen-khatmah" class="screen">
+      <div class="glass-card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h2 style="margin:0;font-size:16px;">بەدواداچوونی ختمەی قورئان</h2>
+          <span class="pill-gold" id="khatmahPercentText">0%</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:12px;">
+          <div class="progress-fill" id="khatmahProgressBar" style="width:0%;"></div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-muted);" id="khatmahSummaryText">0 لە 114 سورەت تەواوکراوە</div>
+      </div>
+      <div id="khatmahSurahList"></div>
+    </section>
+
+    <!-- SCREEN 11: WUDU & PRAYER GUIDE -->
+    <section id="screen-wudu" class="screen">
+      <div class="glass-card">
+        <h2 style="margin:0 0 10px;font-size:16px;">ڕێنمایی دەستنوێژ و نوێژکردن</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <button class="btn-gold" id="btnTabWudu">💧 هەنگاوەکانی دەستنوێژ</button>
+          <button class="btn-soft" id="btnTabSalah">🕌 شێوازی نوێژکردن</button>
+        </div>
+        <div id="wuduGuideContent"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 12: QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="glass-card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 style="margin:0;font-size:16px;">پرسیار و زانیاری قورئانی</h2>
+          <span class="pill-gold" id="quizScoreBadge">خاڵ: 0</span>
+        </div>
+        <div id="quizBox"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 13: RECITERS & AUDIO SETTINGS -->
+    <section id="screen-reciters" class="screen">
+      <div class="glass-card">
+        <h2 style="margin:0 0 10px;font-size:16px;">ڕێکخستنی دەنگ و قورئانخوێنەکان</h2>
+        <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">قورئانخوێن هەڵبژێرە</label>
+        <select id="reciterSelectAlt" class="select-control" style="margin-bottom:12px;">
+          <option value="ar.alafasy">میشاری ڕاشد العفاسي</option>
+          <option value="ar.abdulbasitmurattal">عبدالباسط عبدالصمد</option>
+          <option value="ar.mahermuaiqly">ماهر المعیقلي</option>
+          <option value="ar.saoodshuraym">سعود الشریم</option>
+          <option value="ar.minshawi">محمد صدیق المنشاوي</option>
+          <option value="ar.husary">محمود خلیل الحصري</option>
+        </select>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">خێرایی دەنگ</label>
+            <select id="audioSpeedSelect" class="select-control">
+              <option value="0.75">0.75x هێواش</option>
+              <option value="1" selected>1.0x ئاسایی</option>
+              <option value="1.25">1.25x خێرا</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;">تایمەری خەو</label>
+            <select id="sleepTimerSelect" class="select-control">
+              <option value="0">بێ تایمەر</option>
+              <option value="10">١٠ خولەک</option>
+              <option value="20">٢٠ خولەک</option>
+              <option value="30">٣٠ خولەک</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-soft" id="btnRepeatAyahToggle">🔁 دووبارەکردنەوەی ئایەت: ناچالاک</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mini Audio Player -->
+  <div id="miniAudioBar">
+    <div class="row-between">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--gold-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="audioTrackTitle">خوێندنەوەی قورئان</div>
+        <div style="font-size:11px;color:var(--text-muted);" id="audioTrackSub">ئامادەیە</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="icon-btn" id="btnAudioPlayPause">⏯️</button>
+        <button class="icon-btn" id="btnAudioNext">⏭️</button>
+        <button class="icon-btn" id="btnAudioStop">⏹️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="هاتوچۆی سەرەکی">
+    <button class="nav-tab active" data-go="home">
+      <span>🏠</span>
+      <span>سەرەکی</span>
+    </button>
+    <button class="nav-tab" data-go="quran">
+      <span>📖</span>
+      <span>قورئان</span>
+    </button>
+    <button class="nav-tab" data-go="adhkar">
+      <span>📿</span>
+      <span>زیکر و تەزبیح</span>
+    </button>
+    <button class="nav-tab" data-go="prayer">
+      <span>🕌</span>
+      <span>بانگ و قیبلە</span>
+    </button>
+  </nav>
+
+  <!-- Word & Note Modal -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-sheet">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:16px;color:var(--gold-bright);" id="modalTitle">زانیاری</h3>
+        <button class="icon-btn" id="btnCloseModal">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <audio id="quranAudioEl" preload="none"></audio>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CITIES = {
+        said_sadiq: { name: "سەیدسادق", lat: 35.3575, lng: 45.8578 },
+        sulaymaniyah: { name: "سلێمانی", lat: 35.5572, lng: 45.4359 },
+        erbil: { name: "هەولێر", lat: 36.1911, lng: 44.0092 },
+        duhok: { name: "دهۆک", lat: 36.8669, lng: 42.9503 },
+        kirkuk: { name: "کەرکووک", lat: 35.4681, lng: 44.3922 },
+        halabja: { name: "هەڵەبجە", lat: 35.1778, lng: 45.9861 },
+        baghdad: { name: "بەغدا", lat: 33.3152, lng: 44.3661 }
+      };
+
+      const SURAHS = [
+        { number: 1, name: "الفاتحة", kurdish: "فاتیحە (کردنەوە)", ayahs: 7, type: "مەککەیی" },
+        { number: 2, name: "البقرة", kurdish: "بەقەرە", ayahs: 286, type: "مەدەنی" },
+        { number: 3, name: "آل عمران", kurdish: "ئالی عیمران", ayahs: 200, type: "مەدەنی" },
+        { number: 18, name: "الكهف", kurdish: "کەهف (ئەشکەوت)", ayahs: 110, type: "مەککەیی" },
+        { number: 36, name: "يس", kurdish: "یاسین", ayahs: 83, type: "مەککەیی" },
+        { number: 55, name: "الرحمن", kurdish: "ڕەحمان", ayahs: 78, type: "مەدەنی" },
+        { number: 67, name: "الملك", kurdish: "مولک", ayahs: 30, type: "مەککەیی" },
+        { number: 112, name: "الإخلاص", kurdish: "ئیخلاس", ayahs: 4, type: "مەککەیی" },
+        { number: 113, name: "الفلق", kurdish: "فەلەق", ayahs: 5, type: "مەککەیی" },
+        { number: 114, name: "الناس", kurdish: "ناس", ayahs: 6, type: "مەککەیی" }
+      ];
+
+      const SAMPLE_AYAHS = {
+        1: [
+          {
+            ayah: 1,
+            arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+            tafsir: "بە ناوی خوای بەخشندەی میهرەبان دەست پێ دەکەم؛ هەر کارێک بە ناوی خوا بێت بەرەکەتی تێدا دەبێت.",
+            words: {
+              "بِسْمِ": "بە ناوی • ڕەگی وشە: (س م و) — واتای بەرزبوونەوە و نیشانە.",
+              "اللَّهِ": "ناوی پیرۆزی پەروەردگاری شایستەی پەرستن.",
+              "الرَّحْمَٰنِ": "بەخشندە؛ ئەوەی میهرەبانییەکەی هەموو بوونەوەرانی گرتووەتەوە.",
+              "الرَّحِيمِ": "میهرەبان بە تایبەت بۆ ئیمانداران لە دونیا و دواڕۆژدا."
+            }
+          },
+          {
+            ayah: 2,
+            arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+            tafsir: "هەموو سوپاس و ستایشێک تەنها بۆ خوایە کە پەروەردگار و بەڕێوەبەری هەموو جیهانەکانە.",
+            words: {
+              "الْحَمْدُ": "سوپاس و ستایش بە خۆشەویستی و ڕێزەوە.",
+              "رَبِّ": "پەروەردگار، خاوەن و ڕێکخەری کاروبارەکان.",
+              "الْعَالَمِينَ": "هەموو جیهانەکان؛ مرۆڤ، فریشتە و هەموو دروستکراوەکان."
+            }
+          },
+          {
+            ayah: 5,
+            arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+            tafsir: "تەنها تۆ دەپەرستین و لە هەموو کارێکدا تەنها لە تۆ داوای یارمەتی و پشتیوانی دەکەین.",
+            words: {
+              "إِيَّاكَ": "تەنها تۆ (بۆ تایبەتکردنی پەرستن بە خوا).",
+              "نَعْبُدُ": "دەپەرستین و ملکەچی فەرمانەکانتین.",
+              "نَسْتَعِينُ": "داوای یارمەتی و کۆمەک دەکەین."
+            }
+          }
+        ],
+        112: [
+          {
+            ayah: 1,
+            arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ",
+            tafsir: "بڵێ ئەی پێغەمبەر ﷺ: ئەو خوایە تاک و تەنهایە و هیچ هاوبەش و هاوشێوەیەکی نییە.",
+            words: {
+              "قُلْ": "بڵێ و ڕایبگەیەنە.",
+              "أَحَدٌ": "تاک و بێ هاوتا لە زات و سیفەتەکانیدا."
+            }
+          },
+          {
+            ayah: 2,
+            arabic: "اللَّهُ الصَّمَدُ",
+            tafsir: "خوای گەورە بێ نیازە لە هەموو شتێک، و هەموو بوونەوەرێک پێویستی بە ئەوە.",
+            words: {
+              "الصَّمَدُ": "ئەو زاتەی هەموو دروستکراوان ڕووی تێدەکەن بۆ پێویستییەکانیان و خۆی بێ نیازە."
+            }
+          }
+        ]
+      };
+
+      const DICTIONARY_ITEMS = [
+        { word: "الصَّمَدُ", root: "ص م د", meaning: "ئەو زاتەی کە هەموو بوونەوەرێک پێویستی پێیەتی و خۆی بێ نیازە لە هەموو شتێک." },
+        { word: "الْكَوْثَرَ", root: "ك ث ر", meaning: "خێر و بەرەکەتی زۆر و بێ کۆتا، و ڕووبارێک لە بەهەشت بۆ پێغەمبەر ﷺ." },
+        { word: "التَّقْوَى", root: "و ق ي", meaning: "پاراستنی خۆ لە خەشم و سزای خوا بە ئەنجامدانی فەرمان و دوورکەوتن لە حەرام." },
+        { word: "الْهُدَى", root: "هـ د ي", meaning: "ڕێنمایی بۆ ڕێگای ڕاست و ڕووناکی ئیمان." },
+        { word: "الْغَفُورُ", root: "غ ف ر", meaning: "زۆر لێبوردە و داپۆشەری گوناهەکانی بەندەکان." },
+        { word: "السَّكِينَةُ", root: "س ك ن", meaning: "ئارامی و دڵنیایی کە خوا دەیخاتە ناو دڵی ئیماندارانەوە." }
+      ];
+
+      const ADHKAR_DATA = {
+        morning: [
+          { title: "سەیدولئیستیغفار", arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...", count: 1, kurdish: "داوای لێخۆشبوون و ملکەچی تەواو بۆ پەروەردگار لە بەیانیاندا." },
+          { title: "پاراستنی بەیانیان", arabic: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", count: 3, kurdish: "بە ناوی ئەو خوایەی هیچ شتێک لە زەوی و ئاسماندا زیان ناگەیەنێت لەگەڵ ناویدا." }
+        ],
+        evening: [
+          { title: "زیکری ئێواران", arabic: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ", count: 1, kurdish: "کاتێک دەچینە ناو ئێوارەوە موڵک و دەسەڵات تەنها هی خوایە." },
+          { title: "پەناگرتن بە وشەکانی خوا", arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", count: 3, kurdish: "پەنا دەگرم بە وشە تەواوەکانی خوا لە خراپەی هەموو دروستکراوێک." }
+        ],
+        prayer: [
+          { title: "ئیستیغفار دوای نوێژ", arabic: "أَسْتَغْفِرُ اللَّهَ (٣ مرات) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ", count: 1, kurdish: "داوای لێخۆشبوون و ڕاگەیاندنی سەلامەتی دوای تەواوبوونی نوێژ." }
+        ]
+      };
+
+      const NAMES_99 = [
+        { ar: "الرَّحْمَنُ", ku: "بەخشندە", desc: "میهرەبانییەکی فراوان کە هەموو دروستکراوان دەگرێتەوە." },
+        { ar: "الرَّحِيمُ", ku: "میهرەبان", desc: "خاوەن بەزەیی و میهرەبانی تایبەت بۆ باوەڕداران." },
+        { ar: "الْمَلِكُ", ku: "پادشا و خاوەن دەسەڵات", desc: "خاوەنی ڕاستەقینەی هەموو بوونەوەر." },
+        { ar: "الْقُدُّوسُ", ku: "پاک و بێگەرد", desc: "پاک لە هەموو کەموکوڕی و هاوەڵێک." },
+        { ar: "السَّلَامُ", ku: "سەلامەت و بەخشەرەوەی ئارامی", desc: "بێ عەیب و سەرچاوەی هەموو ئاسوودەییەک." },
+        { ar: "الْعَزِيزُ", ku: "باڵادەست و شکۆدار", desc: "بەدەسەڵات و شکۆمەند کە کەس پێی ناوێرێت." },
+        { ar: "الْحَكِيمُ", ku: "کاربەجێ و دانا", desc: "هەموو کار و بڕیارێکی لەسەر حیکمەت و زانستە." },
+        { ar: "الْوَدُودُ", ku: "خۆشەویست و دۆستی دڵسۆز", desc: "خۆشەویستی بەندە چاکەکان و جێگای خۆشەویستییان." }
+      ];
+
+      const WUDU_STEPS = [
+        "نیەت هێنان بە دڵ بەبێ دەنگی بەرز.",
+        "گوتنی (بسم الله) و شۆردنی هەردوو دەست تا مەچەک سێ جار.",
+        "ئاو وەردان لە دەم (مەضمەضە) و لووت (ئیستینشاق) سێ جار.",
+        "شۆردنی هەموو دەموچاو سێ جار بە ڕێکوپێکی.",
+        "شۆردنی هەردوو دەست تا ئانیشک سێ جار (ڕاست پاشان چەپ).",
+        "مەسح هێنان بە هەموو سەردا و ناو گوێکان یەک جار.",
+        "شۆردنی هەردوو پێ تا قولەپێ سێ جار."
+      ];
+
+      const SALAH_STEPS = [
+        "ڕووکردنە قیبلە و هێنانی نیەت، پاشان تەکبیرەی ئیحرام (اللَّهُ أَكْبَرُ).",
+        "خوێندنی دوعای دەستپێک، پاشان سورەتی الفاتحة و سورەتێک یان چەند ئایەتێک.",
+        "چوونە ڕکوع و گوتنی (سُبْحَانَ رَبِّيَ الْعَظِيمِ) سێ جار، پاشان هەستانەوە.",
+        "چوونە سوجدە و گوتنی (سُبْحَانَ رَبِّيَ الْأَعْلَى) سێ جار، دانیشتن لە نێوان دوو سوجدەدا.",
+        "تەواوکردنی ڕکاتەکان، خوێندنی تەحیات و سەڵەوات، و تەسلیم دانەوە."
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: "یەکەم سورەت لە قورئانی پیرۆزدا چییە؟",
+          options: ["البقرة", "الفاتحة", "الإخلاص", "الناس"],
+          answer: 1
+        },
+        {
+          q: "چەند سورەت لە قورئانی پیرۆزدا هەن؟",
+          options: ["١١٢ سورەت", "١١٣ سورەت", "١١٤ سورەت", "١٢٠ سورەت"],
+          answer: 2
+        },
+        {
+          q: "ئاراستەی قیبلە بۆ شاری سەیدسادق نزیکەی چەند پلەیە؟",
+          options: ["٩٠°", "١٩٦°", "٢٧٠°", "٤٥°"],
+          answer: 1
+        }
+      ];
+
+      const state = {
+        screen: "home",
+        cityKey: "said_sadiq",
+        customLat: 35.3575,
+        customLng: 45.8578,
+        calcMethod: "3",
+        offsetMins: 0,
+        topAdhanEnabled: true,
+        reciter: "ar.alafasy",
+        fontSize: 28,
+        eyeComfort: false,
+        tasbihCount: 0,
+        tasbihVibrate: true,
+        bookmarks: [],
+        notes: {},
+        completedSurahs: [],
+        sunnahDone: {},
+        lastSurah: 1,
+        lastAyah: 1,
+        repeatAyah: false,
+        audioRate: 1,
+        sleepMinutes: 0,
+        quizIndex: 0,
+        quizScore: 0,
+        currentSurahView: null,
+        currentAyahs: [],
+        playingIndex: -1
+      };
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("quran_pirroz_state_v1") || "{}");
+          Object.assign(state, saved);
+        } catch (_e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem("quran_pirroz_state_v1", JSON.stringify({
+            cityKey: state.cityKey,
+            customLat: state.customLat,
+            customLng: state.customLng,
+            calcMethod: state.calcMethod,
+            offsetMins: state.offsetMins,
+            topAdhanEnabled: state.topAdhanEnabled,
+            reciter: state.reciter,
+            fontSize: state.fontSize,
+            eyeComfort: state.eyeComfort,
+            tasbihCount: state.tasbihCount,
+            tasbihVibrate: state.tasbihVibrate,
+            bookmarks: state.bookmarks,
+            notes: state.notes,
+            completedSurahs: state.completedSurahs,
+            sunnahDone: state.sunnahDone,
+            lastSurah: state.lastSurah,
+            lastAyah: state.lastAyah,
+            repeatAyah: state.repeatAyah,
+            audioRate: state.audioRate,
+            quizScore: state.quizScore
+          }));
+        } catch (_e) {}
+      }
+
+      function getActiveCoords() {
+        if (state.cityKey === "custom") {
+          return {
+            name: "ناوچەی دیاریکراو",
+            lat: parseFloat(state.customLat) || 35.3575,
+            lng: parseFloat(state.customLng) || 45.8578
+          };
+        }
+        return CITIES[state.cityKey] || CITIES.said_sadiq;
+      }
+
+      function calculateQiblaBearing(lat, lng) {
+        const kaabaLat = (21.4225 * Math.PI) / 180;
+        const kaabaLng = (39.8262 * Math.PI) / 180;
+        const phi1 = (lat * Math.PI) / 180;
+        const deltaLambda = kaabaLng - (lng * Math.PI) / 180;
+        const y = Math.sin(deltaLambda) * Math.cos(kaabaLat);
+        const x =
+          Math.cos(phi1) * Math.sin(kaabaLat) -
+          Math.sin(phi1) * Math.cos(kaabaLat) * Math.cos(deltaLambda);
+        const bearing = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+        return Math.round(bearing);
+      }
+
+      function addMinutesToTimeStr(timeStr, mins) {
+        const clean = (timeStr || "05:00").split(" ")[0];
+        const parts = clean.split(":").map(Number);
+        if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return clean;
+        const total = ((parts[0] * 60 + parts[1] + mins) % 1440 + 1440) % 1440;
+        const h = String(Math.floor(total / 60)).padStart(2, "0");
+        const m = String(total % 60).padStart(2, "0");
+        return `${h}:${m}`;
+      }
+
+      function computeFallbackPrayerTimes(lat, lng) {
+        // Practical local approximation for Kurdistan/Iraq with user offset
+        const base = {
+          Fajr: addMinutesToTimeStr("05:18", state.offsetMins),
+          Sunrise: addMinutesToTimeStr("06:44", state.offsetMins),
+          Dhuhr: addMinutesToTimeStr("11:58", state.offsetMins),
+          Asr: addMinutesToTimeStr("14:46", state.offsetMins),
+          Maghrib: addMinutesToTimeStr("17:04", state.offsetMins),
+          Isha: addMinutesToTimeStr("18:24", state.offsetMins)
+        };
+        const lngShift = Math.round((45.8578 - lng) * 4);
+        const out = {};
+        Object.keys(base).forEach((k) => {
+          out[k] = addMinutesToTimeStr(base[k], lngShift);
+        });
+        return out;
+      }
+
+      const PRAYER_LABELS = [
+        { key: "Fajr", label: "بەیانی" },
+        { key: "Sunrise", label: "خۆرهەڵاتن" },
+        { key: "Dhuhr", label: "نیوەڕۆ" },
+        { key: "Asr", label: "عەسر" },
+        { key: "Maghrib", label: "مەغریب" },
+        { key: "Isha", label: "عیشا" }
+      ];
+
+      let currentTimings = computeFallbackPrayerTimes(35.3575, 45.8578);
+
+      async function refreshPrayerAndLocation() {
+        const loc = getActiveCoords();
+        document.getElementById("headerCitySub").textContent = `${loc.name} • کوردستان`;
+        document.getElementById("heroCityPill").textContent = `📍 ${loc.name}`;
+
+        const qibla = calculateQiblaBearing(loc.lat, loc.lng);
+        document.getElementById("qiblaAngleLabel").textContent = `قیبلە: ${qibla}°`;
+        const pointer = document.getElementById("qiblaPointer");
+        if (pointer) {
+          pointer.style.transform = `translateX(-50%) rotate(${qibla}deg)`;
+        }
+
+        currentTimings = computeFallbackPrayerTimes(loc.lat, loc.lng);
+        renderPrayerGrid();
+
+        try {
+          const now = new Date();
+          const d = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+          const url = `https://api.aladhan.com/v1/timings/${d}?latitude=${loc.lat}&longitude=${loc.lng}&method=${state.calcMethod}`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const json = await res.json();
+            const raw = json?.data?.timings;
+            if (raw) {
+              const adjusted = {};
+              PRAYER_LABELS.forEach((p) => {
+                adjusted[p.key] = addMinutesToTimeStr(raw[p.key], state.offsetMins);
+              });
+              currentTimings = adjusted;
+              renderPrayerGrid();
+            }
+            const hijri = json?.data?.date?.hijri;
+            if (hijri) {
+              const hStr = `${hijri.day} ${hijri.month?.ar || ""} ${hijri.year} کۆچی`;
+              document.getElementById("heroHijriPill").textContent = hStr;
+              document.getElementById("hijriFullDateText").textContent =
+                `${hijri.weekday?.ar || ""} — ${hStr}`;
+            }
+          }
+        } catch (_err) {
+          // Offline fallback already rendered
+        }
+      }
+
+      function renderPrayerGrid() {
+        const now = new Date();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+
+        let nextPrayer = PRAYER_LABELS[0];
+        let nextMins = 24 * 60 + 5;
+        let foundNext = false;
+
+        for (const p of PRAYER_LABELS) {
+          const [h, m] = (currentTimings[p.key] || "00:00").split(":").map(Number);
+          const pMins = h * 60 + m;
+          if (pMins > nowMins && !foundNext) {
+            nextPrayer = p;
+            nextMins = pMins;
+            foundNext = true;
+          }
+        }
+        if (!foundNext) {
+          const [h, m] = (currentTimings.Fajr || "05:00").split(":").map(Number);
+          nextPrayer = PRAYER_LABELS[0];
+          nextMins = h * 60 + m + 1440;
+        }
+
+        const diffMins = Math.max(0, nextMins - nowMins);
+        const remH = String(Math.floor(diffMins / 60)).padStart(2, "0");
+        const remM = String(diffMins % 60).padStart(2, "0");
+
+        document.getElementById("nextPrayerName").textContent =
+          `بانگی ${nextPrayer.label} • ${currentTimings[nextPrayer.key] || ""}`;
+        document.getElementById("nextPrayerCountdown").textContent =
+          `کاتی ماوە: ${remH} کاتژمێر و ${remM} خولەک`;
+
+        const miniHtml = PRAYER_LABELS.map((p) => {
+          const isNext = p.key === nextPrayer.key;
+          return `
+            <div class="prayer-mini-box ${isNext ? "next" : ""}">
+              <div class="prayer-mini-name">${p.label}</div>
+              <div class="prayer-mini-time">${currentTimings[p.key] || "--:--"}</div>
+            </div>
+          `;
+        }).join("");
+        document.getElementById("homePrayerGrid").innerHTML = miniHtml;
+
+        const listHtml = PRAYER_LABELS.map((p) => `
+          <div class="surah-item" style="cursor:default;">
+            <div style="font-weight:700;">${p.label}</div>
+            <div style="font-size:15px;font-weight:700;color:var(--gold-bright);">${currentTimings[p.key] || "--:--"}</div>
+          </div>
+        `).join("");
+        document.getElementById("prayerTimesList").innerHTML = listHtml;
+      }
+
+      function triggerTopAdhanNotification(prayerLabel, customBody) {
+        const loc = getActiveCoords();
+        const title = `کاتی بانگی ${prayerLabel} • ${loc.name}`;
+        const body = customBody || "حەیە عەلەسەڵات • کاتی بانگ هاتووە بە پێی کاتی ناوخۆیی";
+
+        if (window.AndroidNative && typeof window.AndroidNative.showAdhanTopNotification === "function") {
+          try {
+            window.AndroidNative.showAdhanTopNotification(prayerLabel, loc.name, body);
+          } catch (_e) {}
+        }
+
+        const banner = document.getElementById("topAdhanBanner");
+        document.getElementById("bannerTitle").textContent = title;
+        document.getElementById("bannerSub").textContent = body;
+        banner.classList.add("show");
+        clearTimeout(window.__adhanBannerTimer);
+        window.__adhanBannerTimer = setTimeout(() => {
+          banner.classList.remove("show");
+        }, 6500);
+      }
+
+      function switchScreen(screenId) {
+        state.screen = screenId;
+        document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+        const target = document.getElementById(`screen-${screenId}`);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.go === screenId);
+        });
+
+        if (screenId === "video") {
+          syncVideoSelectors();
+          renderStudioFrame();
+        } else if (screenId === "bookmarks") {
+          renderBookmarks();
+        } else if (screenId === "khatmah") {
+          renderKhatmah();
+        } else if (screenId === "calendar") {
+          renderSunnahChecklist();
+        } else if (screenId === "quiz") {
+          renderQuiz();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderSurahList(filterText = "") {
+        const q = filterText.trim().toLowerCase();
+        const filtered = SURAHS.filter((s) =>
+          String(s.number).includes(q) ||
+          s.name.toLowerCase().includes(q) ||
+          s.kurdish.toLowerCase().includes(q)
+        );
+        document.getElementById("surahListContainer").innerHTML = filtered.map((s) => {
+          const done = state.completedSurahs.includes(s.number);
+          return `
+            <div class="surah-item" data-open-surah="${s.number}">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="surah-num-badge">${s.number}</div>
+                <div>
+                  <div style="font-weight:700;font-size:14.5px;">${s.name} <span style="color:var(--gold);font-size:12.5px;">(${s.kurdish})</span></div>
+                  <div style="font-size:11.5px;color:var(--text-muted);">${s.type} • ${s.ayahs} ئایەت</div>
+                </div>
+              </div>
+              <span class="tag-pill">${done ? "✓ تەواو" : "خوێندنەوە"}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      async function openSurah(surahNumber) {
+        const surahMeta = SURAHS.find((s) => s.number === Number(surahNumber)) || SURAHS[0];
+        state.currentSurahView = surahMeta.number;
+        state.lastSurah = surahMeta.number;
+        saveState();
+        updateResumeCard();
+
+        document.getElementById("surahListContainer").style.display = "none";
+        document.getElementById("btnBackToSurahs").style.display = "inline-flex";
+        const reader = document.getElementById("ayahReaderContainer");
+        reader.style.display = "block";
+        reader.innerHTML = `<div class="glass-card" style="text-align:center;">بارکردنی سورەتی ${surahMeta.name}...</div>`;
+
+        let ayahs = SAMPLE_AYAHS[surahMeta.number] ? [...SAMPLE_AYAHS[surahMeta.number]] : [];
+        try {
+          const [arRes, kuRes] = await Promise.all([
+            fetch(`https://api.alquran.cloud/v1/surah/${surahMeta.number}/quran-uthmani`),
+            fetch(`https://api.alquran.cloud/v1/surah/${surahMeta.number}/ku.asan`)
+          ]);
+          if (arRes.ok && kuRes.ok) {
+            const arJson = await arRes.json();
+            const kuJson = await kuRes.json();
+            const arList = arJson?.data?.ayahs || [];
+            const kuList = kuJson?.data?.ayahs || [];
+            if (arList.length > 0) {
+              ayahs = arList.map((item, idx) => {
+                const sampleMatch = (SAMPLE_AYAHS[surahMeta.number] || []).find(
+                  (x) => x.ayah === item.numberInSurah
+                );
+                return {
+                  ayah: item.numberInSurah,
+                  arabic: item.text,
+                  tafsir: kuList[idx]?.text || sampleMatch?.tafsir || "تەفسیری کوردی بۆ ئەم ئایەتە پیرۆزە.",
+                  words: sampleMatch?.words || {}
+                };
+              });
+            }
+          }
+        } catch (_e) {}
+
+        if (ayahs.length === 0) {
+          ayahs = [{
+            ayah: 1,
+            arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+            tafsir: "بە ناوی خوای بەخشندەی میهرەبان.",
+            words: {}
+          }];
+        }
+
+        state.currentAyahs = ayahs;
+        renderAyahs(surahMeta);
+      }
+
+      function makeInteractiveArabic(ayahObj) {
+        const tokens = ayahObj.arabic.split(/\s+/);
+        return tokens.map((tok) => {
+          const clean = tok.replace(/[.,،؛:؟!﴿﴾]/g, "");
+          const hasDict = ayahObj.words && ayahObj.words[clean];
+          return `<span class="word-chip" data-word="${encodeURIComponent(tok)}" data-surah="${state.currentSurahView}" data-ayah="${ayahObj.ayah}" style="${hasDict ? "border-bottom:1px dotted rgba(229,184,91,0.55);" : ""}">${tok}</span>`;
+        }).join(" ");
+      }
+
+      function renderAyahs(surahMeta) {
+        const reader = document.getElementById("ayahReaderContainer");
+        const headerCard = `
+          <div class="glass-card">
+            <div class="row-between">
+              <div>
+                <div style="font-size:17px;font-weight:700;color:var(--gold-bright);">سورەتی ${surahMeta.name} • ${surahMeta.kurdish}</div>
+                <div style="font-size:12px;color:var(--text-muted);">${surahMeta.type} • ${surahMeta.ayahs} ئایەت • دەست بنێ بە وشەکان بۆ واتاکەی</div>
+              </div>
+              <button class="btn-gold" data-play-surah-start="0">▶️ گوێگرتن</button>
+            </div>
+          </div>
+        `;
+
+        const cardsHtml = state.currentAyahs.map((a, idx) => {
+          const key = `${surahMeta.number}:${a.ayah}`;
+          const isBookmarked = state.bookmarks.some((b) => b.key === key);
+          const hasNote = Boolean(state.notes[key]);
+          const isPlaying = state.playingIndex === idx;
+          return `
+            <div class="ayah-card ${isPlaying ? "playing" : ""}" id="ayah-card-${idx}">
+              <div class="row-between">
+                <span class="pill-gold">ئایەتی ${a.ayah}</span>
+                <span style="font-size:11px;color:var(--text-muted);">سورەتی ${surahMeta.name}</span>
+              </div>
+              <div class="ayah-arabic">${makeInteractiveArabic(a)}</div>
+              <div class="ayah-tafsir">${a.tafsir}</div>
+              <div class="ayah-actions">
+                <button class="chip-btn" data-play-ayah-idx="${idx}">🔊 دەنگ</button>
+                <button class="chip-btn ${isBookmarked ? "active" : ""}" data-bookmark-key="${key}" data-surah-name="${surahMeta.name}" data-ayah-num="${a.ayah}">
+                  ${isBookmarked ? "★ دڵخواز" : "☆ دڵخواز"}
+                </button>
+                <button class="chip-btn ${hasNote ? "active" : ""}" data-note-key="${key}" data-surah-name="${surahMeta.name}" data-ayah-num="${a.ayah}">
+                  📝 تێبینی
+                </button>
+                <button class="chip-btn" data-make-video-surah="${surahMeta.number}" data-make-video-ayah="${a.ayah}">
+                  🎬 بیکە بە ڤیدیۆ
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        reader.innerHTML = headerCard + cardsHtml;
+      }
+
+      function playAyahAtIndex(idx) {
+        if (!state.currentAyahs || idx < 0 || idx >= state.currentAyahs.length) return;
+        const surahNum = state.currentSurahView || state.lastSurah || 1;
+        const ayahObj = state.currentAyahs[idx];
+        const surahMeta = SURAHS.find((s) => s.number === surahNum) || SURAHS[0];
+
+        state.playingIndex = idx;
+        state.lastSurah = surahNum;
+        state.lastAyah = ayahObj.ayah;
+        saveState();
+        updateResumeCard();
+
+        document.querySelectorAll(".ayah-card").forEach((c) => c.classList.remove("playing"));
+        const cardEl = document.getElementById(`ayah-card-${idx}`);
+        if (cardEl) cardEl.classList.add("playing");
+
+        const audio = document.getElementById("quranAudioEl");
+        const padSurah = String(surahNum).padStart(3, "0");
+        const padAyah = String(ayahObj.ayah).padStart(3, "0");
+        audio.src = `https://everyayah.com/data/${state.reciter}/${padSurah}${padAyah}.mp3`;
+        audio.playbackRate = parseFloat(state.audioRate) || 1;
+
+        document.getElementById("miniAudioBar").classList.add("visible");
+        document.getElementById("audioTrackTitle").textContent =
+          `سورەتی ${surahMeta.name} • ئایەتی ${ayahObj.ayah}`;
+        document.getElementById("audioTrackSub").textContent =
+          document.getElementById("reciterSelect").selectedOptions[0]?.textContent || "قورئانخوێن";
+
+        audio.play().catch(() => {
+          document.getElementById("audioTrackSub").textContent = "پێویستی بە ئینتەرنێتە بۆ دەنگ";
+        });
+      }
+
+      function openModal(title, htmlContent) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").innerHTML = htmlContent;
+        document.getElementById("infoModal").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("infoModal").classList.remove("open");
+      }
+
+      function handleWordTap(encodedToken, surahNum, ayahNum) {
+        const rawTok = decodeURIComponent(encodedToken || "");
+        const clean = rawTok.replace(/[.,،؛:؟!﴿﴾]/g, "");
+        const ayahObj = state.currentAyahs.find((x) => x.ayah === Number(ayahNum));
+        const customMeaning = ayahObj?.words?.[clean];
+        const dictMatch = DICTIONARY_ITEMS.find((d) => clean.includes(d.word.replace(/[ًٌٍَُِّْ]/g, "")));
+
+        const explanation =
+          customMeaning ||
+          dictMatch?.meaning ||
+          `وشەی (${rawTok}) لە سورەتی ژمارە ${surahNum}، ئایەتی ${ayahNum}. بۆ تێگەیشتنی وردتر، سەرنج بدە بە دەق و تەفسیری ئایەتەکە.`;
+
+        openModal(
+          `فەرهەنگی وشە: ${rawTok}`,
+          `
+            <div class="glass-card" style="margin-bottom:0;">
+              <div style="font-size:26px;font-family:var(--quran-font);color:var(--gold-bright);margin-bottom:8px;">${rawTok}</div>
+              <div style="font-size:14px;line-height:1.8;color:var(--text-main);">${explanation}</div>
+            </div>
+          `
+        );
+      }
+
+      function openNoteEditor(key, surahName, ayahNum) {
+        const existing = state.notes[key] || "";
+        openModal(
+          `تێبینی بۆ ${surahName} • ئایەتی ${ayahNum}`,
+          `
+            <textarea id="noteInputArea" class="textarea-control" rows="4" placeholder="تێبینی و ڕامانی خۆت لێرە بنووسە...">${existing}</textarea>
+            <div class="grid-2" style="margin-top:10px;">
+              <button class="btn-gold" id="btnSaveNoteModal" data-save-note-key="${key}">پاشەکەوتکردن</button>
+              <button class="btn-soft" id="btnCancelNoteModal">داخستن</button>
+            </div>
+          `
+        );
+      }
+
+      function toggleBookmark(key, surahName, ayahNum) {
+        const idx = state.bookmarks.findIndex((b) => b.key === key);
+        if (idx >= 0) {
+          state.bookmarks.splice(idx, 1);
+        } else {
+          const ayahObj = state.currentAyahs.find((x) => x.ayah === Number(ayahNum));
+          state.bookmarks.unshift({
+            key,
+            surahName,
+            ayahNum: Number(ayahNum),
+            arabic: ayahObj?.arabic || "",
+            tafsir: ayahObj?.tafsir || ""
+          });
+        }
+        saveState();
+        if (state.currentSurahView) {
+          const meta = SURAHS.find((s) => s.number === state.currentSurahView) || SURAHS[0];
+          renderAyahs(meta);
+        }
+      }
+
+      function renderBookmarks() {
+        const container = document.getElementById("bookmarksList");
+        const noteKeys = Object.keys(state.notes).filter((k) => state.notes[k] && state.notes[k].trim());
+        if (state.bookmarks.length === 0 && noteKeys.length === 0) {
+          container.innerHTML = `<div class="glass-card" style="text-align:center;color:var(--text-muted);">هێشتا هیچ ئایەتێکی دڵخواز یان تێبینییەک تۆمار نەکراوە.</div>`;
+          return;
+        }
+        let html = state.bookmarks.map((b) => `
+          <div class="ayah-card">
+            <div class="row-between">
+              <span class="pill-gold">★ ${b.surahName} • ئایەتی ${b.ayahNum}</span>
+              <button class="chip-btn" data-remove-bookmark="${b.key}">سڕینەوە</button>
+            </div>
+            <div class="ayah-arabic">${b.arabic}</div>
+            <div class="ayah-tafsir">${b.tafsir}</div>
+          </div>
+        `).join("");
+
+        html += noteKeys.map((k) => `
+          <div class="glass-card">
+            <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:4px;">📝 تێبینی (${k})</div>
+            <div style="font-size:13.5px;line-height:1.7;">${state.notes[k]}</div>
+          </div>
+        `).join("");
+
+        container.innerHTML = html;
+      }
+
+      function renderDictionary(query = "") {
+        const q = query.trim().toLowerCase();
+        const list = DICTIONARY_ITEMS.filter((d) =>
+          d.word.toLowerCase().includes(q) ||
+          d.root.toLowerCase().includes(q) ||
+          d.meaning.toLowerCase().includes(q)
+        );
+        document.getElementById("dictionaryList").innerHTML = list.map((d) => `
+          <div class="glass-card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span style="font-family:var(--quran-font);font-size:24px;color:var(--gold-bright);">${d.word}</span>
+              <span class="tag-pill">ڕەگ: ${d.root}</span>
+            </div>
+            <div style="font-size:13.5px;line-height:1.75;color:var(--text-main);">${d.meaning}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderAdhkar(cat = "morning") {
+        const items = ADHKAR_DATA[cat] || ADHKAR_DATA.morning;
+        document.getElementById("adhkarList").innerHTML = items.map((item) => `
+          <div class="ayah-card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <strong style="color:var(--gold-bright);font-size:14px;">${item.title}</strong>
+              <span class="pill-emerald">دووبارەکردنەوە: ${item.count}</span>
+            </div>
+            <div class="ayah-arabic" style="font-size:22px;">${item.arabic}</div>
+            <div class="ayah-tafsir">${item.kurdish}</div>
+          </div>
+        `).join("");
+      }
+
+      function updateTasbihDisplay() {
+        document.getElementById("tasbihCountDisplay").textContent = state.tasbihCount;
+        const cycle = state.tasbihCount % 33;
+        document.getElementById("tasbihTargetLabel").textContent = `خولی ئێستا: ${cycle} / 33`;
+        document.getElementById("btnTasbihVibrate").textContent =
+          `📳 لەرزین: ${state.tasbihVibrate ? "چالاک" : "ناچالاک"}`;
+      }
+
+      function renderNames99(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = NAMES_99.filter((n) =>
+          n.ar.toLowerCase().includes(q) ||
+          n.ku.toLowerCase().includes(q) ||
+          n.desc.toLowerCase().includes(q)
+        );
+        document.getElementById("namesList").innerHTML = filtered.map((n) => `
+          <div class="glass-card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span style="font-family:var(--quran-font);font-size:26px;color:var(--gold-bright);">${n.ar}</span>
+              <span class="pill-gold">${n.ku}</span>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);line-height:1.65;">${n.desc}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderSunnahChecklist() {
+        const sunnahs = [
+          { id: "s1", label: "خوێندنی سورەتی الکهف لە ڕۆژی هەینی" },
+          { id: "s2", label: "زۆر ناردنی سەڵەوات لەسەر پێغەمبەر ﷺ" },
+          { id: "s3", label: "زیکری بەیانیان و ئێواران" },
+          { id: "s4", label: "نوێژکردن لە کاتی خۆیدا" }
+        ];
+        document.getElementById("sunnahChecklist").innerHTML = sunnahs.map((s) => {
+          const checked = Boolean(state.sunnahDone[s.id]);
+          return `
+            <div class="surah-item" data-toggle-sunnah="${s.id}">
+              <span style="font-size:13.5px;">${s.label}</span>
+              <span class="pill-gold">${checked ? "✓ جێبەجێکرا" : "دیاری بکە"}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderKhatmah() {
+        const total = SURAHS.length;
+        const doneCount = state.completedSurahs.length;
+        const pct = Math.min(100, Math.round((doneCount / total) * 100));
+        document.getElementById("khatmahPercentText").textContent = `${pct}%`;
+        document.getElementById("khatmahProgressBar").style.width = `${pct}%`;
+        document.getElementById("khatmahSummaryText").textContent =
+          `${doneCount} لە ${total} سورەتی دیاریکراو تەواوکراوە`;
+
+        document.getElementById("khatmahSurahList").innerHTML = SURAHS.map((s) => {
+          const done = state.completedSurahs.includes(s.number);
+          return `
+            <div class="surah-item" data-toggle-khatmah="${s.number}">
+              <div>
+                <strong>${s.number}. ${s.name}</strong>
+                <span style="font-size:12px;color:var(--text-muted);">(${s.kurdish})</span>
+              </div>
+              <span class="pill-gold">${done ? "✓ تەواو" : "تەواو نەکراوە"}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderWuduOrSalah(mode = "wudu") {
+        const steps = mode === "wudu" ? WUDU_STEPS : SALAH_STEPS;
+        document.getElementById("btnTabWudu").className = mode === "wudu" ? "btn-gold" : "btn-soft";
+        document.getElementById("btnTabSalah").className = mode === "salah" ? "btn-gold" : "btn-soft";
+        document.getElementById("wuduGuideContent").innerHTML = steps.map((txt, idx) => `
+          <div class="surah-item" style="cursor:default;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="surah-num-badge">${idx + 1}</div>
+              <div style="font-size:13.5px;line-height:1.65;">${txt}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderQuiz() {
+        document.getElementById("quizScoreBadge").textContent = `خاڵ: ${state.quizScore}`;
+        const q = QUIZ_QUESTIONS[state.quizIndex % QUIZ_QUESTIONS.length];
+        document.getElementById("quizBox").innerHTML = `
+          <div style="font-size:15px;font-weight:700;margin-bottom:12px;line-height:1.6;">${q.q}</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${q.options.map((opt, idx) => `
+              <button class="btn-soft" style="justify-content:flex-start;" data-quiz-ans="${idx}">${opt}</button>
+            `).join("")}
+          </div>
+          <div id="quizFeedback" style="margin-top:10px;font-size:13px;color:var(--gold-bright);"></div>
+        `;
+      }
+
+      function updateResumeCard() {
+        const meta = SURAHS.find((s) => s.number === Number(state.lastSurah)) || SURAHS[0];
+        document.getElementById("resumeSurahLabel").textContent =
+          `سورەتی ${meta.name} (${meta.kurdish}) • ئایەتی ${state.lastAyah || 1}`;
+      }
+
+      function syncVideoSelectors() {
+        const sSel = document.getElementById("vidSurahSelect");
+        if (sSel.options.length === 0) {
+          sSel.innerHTML = SURAHS.map((s) => `<option value="${s.number}">${s.number}. ${s.name}</option>`).join("");
+        }
+        sSel.value = String(state.lastSurah || 1);
+        populateVideoAyahs();
+      }
+
+      function populateVideoAyahs() {
+        const sNum = Number(document.getElementById("vidSurahSelect").value) || 1;
+        const meta = SURAHS.find((s) => s.number === sNum) || SURAHS[0];
+        const sampleList = SAMPLE_AYAHS[sNum];
+        const aSel = document.getElementById("vidAyahSelect");
+        if (sampleList && sampleList.length > 0) {
+          aSel.innerHTML = sampleList.map((a) => `<option value="${a.ayah}">ئایەتی ${a.ayah}</option>`).join("");
+        } else {
+          const count = Math.min(meta.ayahs, 15);
+          let opts = "";
+          for (let i = 1; i <= count; i++) {
+            opts += `<option value="${i}">ئایەتی ${i}</option>`;
+          }
+          aSel.innerHTML = opts;
+        }
+        if (state.lastSurah === sNum && state.lastAyah) {
+          const exists = Array.from(aSel.options).some((o) => Number(o.value) === Number(state.lastAyah));
+          if (exists) aSel.value = String(state.lastAyah);
+        }
+      }
+
+      function getSelectedVideoAyahData() {
+        const sNum = Number(document.getElementById("vidSurahSelect").value) || 1;
+        const aNum = Number(document.getElementById("vidAyahSelect").value) || 1;
+        const meta = SURAHS.find((s) => s.number === sNum) || SURAHS[0];
+        const fromCurrent = state.currentSurahView === sNum
+          ? state.currentAyahs.find((x) => x.ayah === aNum)
+          : null;
+        const fromSample = (SAMPLE_AYAHS[sNum] || []).find((x) => x.ayah === aNum);
+        return {
+          surahTitle: `سورەتی ${meta.name} (${meta.kurdish}) • ئایەتی ${aNum}`,
+          arabic: fromCurrent?.arabic || fromSample?.arabic || "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          tafsir: fromCurrent?.tafsir || fromSample?.tafsir || "تەفسیری کوردی • قورئانی پیرۆز"
+        };
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = String(text || "").split(" ");
+        let line = "";
+        let currY = y;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line ? `${line} ${words[n]}` : words[n];
+          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+            ctx.fillText(line, x, currY);
+            line = words[n];
+            currY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) ctx.fillText(line, x, currY);
+        return currY;
+      }
+
+      function renderStudioFrame(animTime = 0) {
+        const canvas = document.getElementById("videoStudioCanvas");
+        if (!canvas) return;
+        const ratio = document.getElementById("vidRatioSelect").value || "9:16";
+        if (ratio === "1:1") {
+          canvas.width = 900;
+          canvas.height = 900;
+        } else if (ratio === "16:9") {
+          canvas.width = 1280;
+          canvas.height = 720;
+        } else {
+          canvas.width = 720;
+          canvas.height = 1280;
+        }
+
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const theme = document.getElementById("vidThemeSelect").value;
+        const effect = document.getElementById("vidEffectSelect").value;
+        const showTafsir = document.getElementById("vidShowTafsir").checked;
+        const data = getSelectedVideoAyahData();
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        if (theme === "emerald_calm") {
+          grad.addColorStop(0, "#0b241b");
+          grad.addColorStop(1, "#070d0a");
+        } else if (theme === "amber_warm") {
+          grad.addColorStop(0, "#2b1d0c");
+          grad.addColorStop(1, "#0d0a06");
+        } else {
+          grad.addColorStop(0, "#19221d");
+          grad.addColorStop(1, "#090c0b");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        if (effect === "stars") {
+          for (let i = 0; i < 24; i++) {
+            const px = ((i * 97 + animTime * 18) % (w - 60)) + 30;
+            const py = ((i * 131 + Math.sin(animTime + i) * 14) % (h - 60)) + 30;
+            const alpha = 0.25 + 0.45 * Math.abs(Math.sin(animTime * 2 + i));
+            ctx.fillStyle = `rgba(247, 212, 136, ${alpha.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, (i % 3) + 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (effect === "waves") {
+          ctx.strokeStyle = "rgba(229, 184, 91, 0.16)";
+          ctx.lineWidth = 2;
+          for (let r = 1; r <= 4; r++) {
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 24) {
+              const wy = h * 0.5 + Math.sin(x * 0.012 + animTime * 2 + r) * (22 * r);
+              if (x === 0) ctx.moveTo(x, wy);
+              else ctx.lineTo(x, wy);
+            }
+            ctx.stroke();
+          }
+        }
+
+        // Golden Border Frame
+        ctx.strokeStyle = "rgba(229, 184, 91, 0.42)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(28, 28, w - 56, h - 56);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f7d488";
+        ctx.font = `bold ${Math.round(w * 0.032)}px 'Noto Naskh Arabic', sans-serif`;
+        ctx.fillText(data.surahTitle, w / 2, h * 0.16);
+
+        ctx.fillStyle = "#f4f7f5";
+        ctx.font = `bold ${Math.round(w * 0.052)}px 'Amiri', serif`;
+        const afterArabicY = wrapCanvasText(
+          ctx,
+          data.arabic,
+          w / 2,
+          h * 0.34,
+          w - 110,
+          Math.round(w * 0.082)
+        );
+
+        if (showTafsir) {
+          ctx.fillStyle = "#d4ddd7";
+          ctx.font = `${Math.round(w * 0.031)}px 'Noto Naskh Arabic', sans-serif`;
+          wrapCanvasText(
+            ctx,
+            data.tafsir,
+            w / 2,
+            afterArabicY + Math.round(w * 0.06),
+            w - 120,
+            Math.round(w * 0.048)
+          );
+        }
+
+        ctx.fillStyle = "rgba(229, 184, 91, 0.85)";
+        ctx.font = `${Math.round(w * 0.024)}px 'Noto Naskh Arabic', sans-serif`;
+        ctx.fillText("قورئانی پیرۆز • سەیدسادق", w / 2, h - 54);
+      }
+
+      function downloadCanvasPng() {
+        renderStudioFrame(1.2);
+        const canvas = document.getElementById("videoStudioCanvas");
+        const dataUrl = canvas.toDataURL("image/png");
+        const fileName = `quran_ayah_${Date.now()}.png`;
+
+        if (window.AndroidNative && typeof window.AndroidNative.saveBase64File === "function") {
+          const savedPath = window.AndroidNative.saveBase64File(fileName, dataUrl, "image/png");
+          document.getElementById("videoExportStatus").textContent = `پاشەکەوتکرا لە: ${savedPath}`;
+          return;
+        }
+
+        const link = document.createElement("a");
+        link.download = fileName;
+        link.href = dataUrl;
+        link.click();
+        document.getElementById("videoExportStatus").textContent = "کارتەکە بە شێوەی PNG دابەزی.";
+      }
+
+      function recordCanvasVideo() {
+        const canvas = document.getElementById("videoStudioCanvas");
+        if (typeof canvas.captureStream !== "function" || typeof MediaRecorder === "undefined") {
+          document.getElementById("videoExportStatus").textContent =
+            "تۆمارکردنی ڤیدیۆ لەم وێبڤیوەیەدا پشتگیری ناکرێت؛ کارت (PNG) بەکاربهێنە.";
+          return;
+        }
+        const stream = canvas.captureStream(24);
+        const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `quran_reel_${Date.now()}.webm`;
+          a.click();
+          document.getElementById("videoExportStatus").textContent = "ڤیدیۆی ئایەت بە سەرکەوتوویی دروستکرا!";
+        };
+
+        document.getElementById("videoExportStatus").textContent = "خەریکی دروستکردنی ڤیدیۆیە (٥ چرکە)...";
+        recorder.start();
+        let t = 0;
+        const interval = setInterval(() => {
+          t += 0.08;
+          renderStudioFrame(t);
+        }, 80);
+
+        setTimeout(() => {
+          clearInterval(interval);
+          if (recorder.state !== "inactive") recorder.stop();
+        }, 5000);
+      }
+
+      function bindAllEvents() {
+        document.addEventListener("click", (e) => {
+          const goEl = e.target.closest("[data-go]");
+          if (goEl) {
+            switchScreen(goEl.dataset.go);
+            return;
+          }
+
+          const surahOpenEl = e.target.closest("[data-open-surah]");
+          if (surahOpenEl) {
+            openSurah(surahOpenEl.dataset.openSurah);
+            return;
+          }
+
+          const wordEl = e.target.closest(".word-chip");
+          if (wordEl) {
+            handleWordTap(wordEl.dataset.word, wordEl.dataset.surah, wordEl.dataset.ayah);
+            return;
+          }
+
+          const playAyahBtn = e.target.closest("[data-play-ayah-idx]");
+          if (playAyahBtn) {
+            playAyahAtIndex(Number(playAyahBtn.dataset.playAyahIdx));
+            return;
+          }
+
+          const playSurahBtn = e.target.closest("[data-play-surah-start]");
+          if (playSurahBtn) {
+            playAyahAtIndex(Number(playSurahBtn.dataset.playSurahStart) || 0);
+            return;
+          }
+
+          const bmBtn = e.target.closest("[data-bookmark-key]");
+          if (bmBtn) {
+            toggleBookmark(bmBtn.dataset.bookmarkKey, bmBtn.dataset.surahName, bmBtn.dataset.ayahNum);
+            return;
+          }
+
+          const noteBtn = e.target.closest("[data-note-key]");
+          if (noteBtn) {
+            openNoteEditor(noteBtn.dataset.noteKey, noteBtn.dataset.surahName, noteBtn.dataset.ayahNum);
+            return;
+          }
+
+          const saveNoteBtn = e.target.closest("[data-save-note-key]");
+          if (saveNoteBtn) {
+            const k = saveNoteBtn.dataset.saveNoteKey;
+            const val = document.getElementById("noteInputArea")?.value || "";
+            state.notes[k] = val;
+            saveState();
+            closeModal();
+            if (state.currentSurahView) {
+              const meta = SURAHS.find((s) => s.number === state.currentSurahView) || SURAHS[0];
+              renderAyahs(meta);
+            }
+            if (state.screen === "bookmarks") renderBookmarks();
+            return;
+          }
+
+          if (e.target.closest("#btnCancelNoteModal")) {
+            closeModal();
+            return;
+          }
+
+          const remBmBtn = e.target.closest("[data-remove-bookmark]");
+          if (remBmBtn) {
+            state.bookmarks = state.bookmarks.filter((x) => x.key !== remBmBtn.dataset.removeBookmark);
+            saveState();
+            renderBookmarks();
+            return;
+          }
+
+          const vidBtn = e.target.closest("[data-make-video-surah]");
+          if (vidBtn) {
+            state.lastSurah = Number(vidBtn.dataset.makeVideoSurah);
+            state.lastAyah = Number(vidBtn.dataset.makeVideoAyah);
+            saveState();
+            switchScreen("video");
+            return;
+          }
+
+          const adhkarCatBtn = e.target.closest("[data-adhkar-cat]");
+          if (adhkarCatBtn) {
+            document.querySelectorAll("[data-adhkar-cat]").forEach((b) => b.classList.remove("active"));
+            adhkarCatBtn.classList.add("active");
+            renderAdhkar(adhkarCatBtn.dataset.adhkarCat);
+            return;
+          }
+
+          const sunnahBtn = e.target.closest("[data-toggle-sunnah]");
+          if (sunnahBtn) {
+            const id = sunnahBtn.dataset.toggleSunnah;
+            state.sunnahDone[id] = !state.sunnahDone[id];
+            saveState();
+            renderSunnahChecklist();
+            return;
+          }
+
+          const khatmahBtn = e.target.closest("[data-toggle-khatmah]");
+          if (khatmahBtn) {
+            const sNum = Number(khatmahBtn.dataset.toggleKhatmah);
+            const idx = state.completedSurahs.indexOf(sNum);
+            if (idx >= 0) state.completedSurahs.splice(idx, 1);
+            else state.completedSurahs.push(sNum);
+            saveState();
+            renderKhatmah();
+            renderSurahList(document.getElementById("surahSearchInput").value);
+            return;
+          }
+
+          const quizAnsBtn = e.target.closest("[data-quiz-ans]");
+          if (quizAnsBtn) {
+            const chosen = Number(quizAnsBtn.dataset.quizAns);
+            const q = QUIZ_QUESTIONS[state.quizIndex % QUIZ_QUESTIONS.length];
+            const fb = document.getElementById("quizFeedback");
+            if (chosen === q.answer) {
+              state.quizScore += 10;
+              saveState();
+              document.getElementById("quizScoreBadge").textContent = `خاڵ: ${state.quizScore}`;
+              fb.textContent = "ئافەرین! وەڵامەکەت ڕاست بوو (+١٠ خاڵ).";
+            } else {
+              fb.textContent = `وەڵامی ڕاست بریتی بوو لە: ${q.options[q.answer]}`;
+            }
+            setTimeout(() => {
+              state.quizIndex = (state.quizIndex + 1) % QUIZ_QUESTIONS.length;
+              renderQuiz();
+            }, 1300);
+          }
+        });
+
+        document.getElementById("btnCloseBanner").addEventListener("click", () => {
+          document.getElementById("topAdhanBanner").classList.remove("show");
+        });
+
+        document.getElementById("btnTestTopNotif").addEventListener("click", () => {
+          triggerTopAdhanNotification("مەغریب", "تاقیکردنەوەی ئاگادارکەرەوەی سەرەوە (Top Notification)");
+        });
+
+        document.getElementById("btnEyeComfort").addEventListener("click", () => {
+          state.eyeComfort = !state.eyeComfort;
+          document.body.classList.toggle("eye-comfort", state.eyeComfort);
+          saveState();
+        });
+
+        document.getElementById("resumeReadingCard").addEventListener("click", () => {
+          switchScreen("quran");
+          openSurah(state.lastSurah || 1);
+        });
+
+        document.getElementById("btnBackToSurahs").addEventListener("click", () => {
+          document.getElementById("ayahReaderContainer").style.display = "none";
+          document.getElementById("btnBackToSurahs").style.display = "none";
+          document.getElementById("surahListContainer").style.display = "block";
+        });
+
+        document.getElementById("surahSearchInput").addEventListener("input", (e) => {
+          renderSurahList(e.target.value);
+        });
+
+        document.getElementById("btnFontPlus").addEventListener("click", () => {
+          state.fontSize = Math.min(44, state.fontSize + 2);
+          document.documentElement.style.setProperty("--quran-size", `${state.fontSize}px`);
+          saveState();
+        });
+
+        document.getElementById("btnFontMinus").addEventListener("click", () => {
+          state.fontSize = Math.max(20, state.fontSize - 2);
+          document.documentElement.style.setProperty("--quran-size", `${state.fontSize}px`);
+          saveState();
+        });
+
+        document.getElementById("fontStyleSelect").addEventListener("change", (e) => {
+          document.documentElement.style.setProperty("--quran-font", e.target.value);
+        });
+
+        const syncReciter = (val) => {
+          state.reciter = val;
+          document.getElementById("reciterSelect").value = val;
+          document.getElementById("reciterSelectAlt").value = val;
+          saveState();
+        };
+        document.getElementById("reciterSelect").addEventListener("change", (e) => syncReciter(e.target.value));
+        document.getElementById("reciterSelectAlt").addEventListener("change", (e) => syncReciter(e.target.value));
+
+        document.getElementById("audioSpeedSelect").addEventListener("change", (e) => {
+          state.audioRate = parseFloat(e.target.value) || 1;
+          document.getElementById("quranAudioEl").playbackRate = state.audioRate;
+          saveState();
+        });
+
+        document.getElementById("btnRepeatAyahToggle").addEventListener("click", (e) => {
+          state.repeatAyah = !state.repeatAyah;
+          e.target.textContent = `🔁 دووبارەکردنەوەی ئایەت: ${state.repeatAyah ? "چالاک" : "ناچالاک"}`;
+          saveState();
+        });
+
+        document.getElementById("sleepTimerSelect").addEventListener("change", (e) => {
+          const mins = Number(e.target.value) || 0;
+          clearTimeout(window.__sleepTimerId);
+          if (mins > 0) {
+            window.__sleepTimerId = setTimeout(() => {
+              document.getElementById("quranAudioEl").pause();
+            }, mins * 60 * 1000);
+          }
+        });
+
+        const audio = document.getElementById("quranAudioEl");
+        document.getElementById("btnAudioPlayPause").addEventListener("click", () => {
+          if (audio.paused) audio.play().catch(() => {});
+          else audio.pause();
+        });
+        document.getElementById("btnAudioNext").addEventListener("click", () => {
+          if (state.playingIndex + 1 < state.currentAyahs.length) {
+            playAyahAtIndex(state.playingIndex + 1);
+          }
+        });
+        document.getElementById("btnAudioStop").addEventListener("click", () => {
+          audio.pause();
+          audio.currentTime = 0;
+          document.getElementById("miniAudioBar").classList.remove("visible");
+        });
+        audio.addEventListener("ended", () => {
+          if (state.repeatAyah) {
+            playAyahAtIndex(state.playingIndex);
+          } else if (state.playingIndex + 1 < state.currentAyahs.length) {
+            playAyahAtIndex(state.playingIndex + 1);
+          }
+        });
+
+        // City & Prayer Controls
+        document.getElementById("citySelect").addEventListener("change", (e) => {
+          state.cityKey = e.target.value;
+          document.getElementById("customCoordsBox").style.display =
+            state.cityKey === "custom" ? "grid" : "none";
+          saveState();
+          refreshPrayerAndLocation();
+        });
+
+        document.getElementById("calcMethodSelect").addEventListener("change", (e) => {
+          state.calcMethod = e.target.value;
+          saveState();
+          refreshPrayerAndLocation();
+        });
+
+        document.getElementById("customLat").addEventListener("input", (e) => {
+          state.customLat = e.target.value;
+          saveState();
+          refreshPrayerAndLocation();
+        });
+
+        document.getElementById("customLng").addEventListener("input", (e) => {
+          state.customLng = e.target.value;
+          saveState();
+          refreshPrayerAndLocation();
+        });
+
+        const updateOffset = (delta) => {
+          state.offsetMins += delta;
+          document.getElementById("offsetValueLabel").textContent = `${state.offsetMins} خ`;
+          saveState();
+          refreshPrayerAndLocation();
+        };
+        document.getElementById("btnOffsetMinus").addEventListener("click", () => updateOffset(-1));
+        document.getElementById("btnOffsetPlus").addEventListener("click", () => updateOffset(1));
+
+        document.getElementById("btnToggleTopAdhan").addEventListener("click", (e) => {
+          state.topAdhanEnabled = !state.topAdhanEnabled;
+          e.target.textContent = state.topAdhanEnabled ? "چالاکە" : "ناچالاکە";
+          e.target.classList.toggle("active", state.topAdhanEnabled);
+          saveState();
+        });
+
+        document.getElementById("btnDetectGps").addEventListener("click", () => {
+          if (window.AndroidNative && typeof window.AndroidNative.getLastKnownLocation === "function") {
+            try {
+              const raw = window.AndroidNative.getLastKnownLocation();
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed.lat && parsed.lng) {
+                  state.cityKey = "custom";
+                  state.customLat = parsed.lat.toFixed(4);
+                  state.customLng = parsed.lng.toFixed(4);
+                  document.getElementById("citySelect").value = "custom";
+                  document.getElementById("customCoordsBox").style.display = "grid";
+                  document.getElementById("customLat").value = state.customLat;
+                  document.getElementById("customLng").value = state.customLng;
+                  saveState();
+                  refreshPrayerAndLocation();
+                  return;
+                }
+              }
+            } catch (_e) {}
+          }
+
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => {
+                state.cityKey = "custom";
+                state.customLat = pos.coords.latitude.toFixed(4);
+                state.customLng = pos.coords.longitude.toFixed(4);
+                document.getElementById("citySelect").value = "custom";
+                document.getElementById("customCoordsBox").style.display = "grid";
+                document.getElementById("customLat").value = state.customLat;
+                document.getElementById("customLng").value = state.customLng;
+                saveState();
+                refreshPrayerAndLocation();
+              },
+              () => {
+                refreshPrayerAndLocation();
+              }
+            );
+          }
+        });
+
+        document.getElementById("btnEnableCompass").addEventListener("click", () => {
+          const dial = document.getElementById("compassDial");
+          const headingEl = document.getElementById("compassHeadingText");
+          const handler = (event) => {
+            const alpha = event.webkitCompassHeading ?? (360 - (event.alpha || 0));
+            const deg = Math.round(alpha);
+            headingEl.textContent = `${deg}°`;
+            dial.style.transform = `rotate(${-deg}deg)`;
+          };
+          if (typeof DeviceOrientationEvent !== "undefined" &&
+              typeof DeviceOrientationEvent.requestPermission === "function") {
+            DeviceOrientationEvent.requestPermission().then((res) => {
+              if (res === "granted") {
+                window.addEventListener("deviceorientation", handler, true);
+              }
+            }).catch(() => {});
+          } else {
+            window.addEventListener("deviceorientationabsolute", handler, true);
+            window.addEventListener("deviceorientation", handler, true);
+          }
+        });
+
+        // Tasbih
+        document.getElementById("btnTasbihTap").addEventListener("click", () => {
+          state.tasbihCount += 1;
+          saveState();
+          updateTasbihDisplay();
+          if (state.tasbihVibrate && navigator.vibrate) {
+            navigator.vibrate(state.tasbihCount % 33 === 0 ? [45, 30, 45] : 18);
+          }
+        });
+
+        document.getElementById("btnTasbihReset").addEventListener("click", () => {
+          state.tasbihCount = 0;
+          saveState();
+          updateTasbihDisplay();
+        });
+
+        document.getElementById("btnTasbihVibrate").addEventListener("click", () => {
+          state.tasbihVibrate = !state.tasbihVibrate;
+          saveState();
+          updateTasbihDisplay();
+        });
+
+        // Search & Guides
+        document.getElementById("dictSearchInput").addEventListener("input", (e) => {
+          renderDictionary(e.target.value);
+        });
+        document.getElementById("namesSearchInput").addEventListener("input", (e) => {
+          renderNames99(e.target.value);
+        });
+        document.getElementById("btnTabWudu").addEventListener("click", () => renderWuduOrSalah("wudu"));
+        document.getElementById("btnTabSalah").addEventListener("click", () => renderWuduOrSalah("salah"));
+
+        // Video Studio
+        ["vidSurahSelect", "vidAyahSelect", "vidThemeSelect", "vidEffectSelect", "vidRatioSelect", "vidShowTafsir"].forEach((id) => {
+          document.getElementById(id).addEventListener("change", () => {
+            if (id === "vidSurahSelect") populateVideoAyahs();
+            renderStudioFrame(0.4);
+          });
+        });
+        document.getElementById("btnExportPng").addEventListener("click", downloadCanvasPng);
+        document.getElementById("btnRecordVideo").addEventListener("click", recordCanvasVideo);
+
+        document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+        document.getElementById("infoModal").addEventListener("click", (e) => {
+          if (e.target.id === "infoModal") closeModal();
+        });
+      }
+
+      function init() {
+        loadState();
+        document.documentElement.style.setProperty("--quran-size", `${state.fontSize}px`);
+        document.body.classList.toggle("eye-comfort", Boolean(state.eyeComfort));
+        document.getElementById("citySelect").value = state.cityKey;
+        document.getElementById("calcMethodSelect").value = state.calcMethod;
+        document.getElementById("offsetValueLabel").textContent = `${state.offsetMins} خ`;
+        document.getElementById("reciterSelect").value = state.reciter;
+        document.getElementById("reciterSelectAlt").value = state.reciter;
+
+        bindAllEvents();
+        renderSurahList();
+        renderDictionary();
+        renderAdhkar("morning");
+        updateTasbihDisplay();
+        renderNames99();
+        renderWuduOrSalah("wudu");
+        updateResumeCard();
+        refreshPrayerAndLocation();
+        setInterval(renderPrayerGrid, 30000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
